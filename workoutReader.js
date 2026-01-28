@@ -44,8 +44,6 @@ async function processWorkoutData(path) {
     }
 }
 
-// Test area
-processWorkoutData('./data/workouts.csv')
 
 module.exports = {
     readWorkoutData,

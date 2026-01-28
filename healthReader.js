@@ -44,10 +44,6 @@ async function healthDataCounter(path) {
 }
 
 
-// Testing area
-
-healthDataCounter('./data/health-metrics.json');
-
 module.exports = {
     readHealthData,
     healthDataCounter
