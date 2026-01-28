@@ -27,6 +27,11 @@ async function readHealthData(path) {
 async function healthDataCounter(path) {
     try {
         const healthData = await readHealthData(path);
+
+        if (!healthData || !healthData.metrics) {
+            return null;   // ← stop here
+        }
+        
         const count = healthData.metrics.length;
         if (process.env.NODE_ENV !== 'test') {
             console.log("Number of metric entries:", count);

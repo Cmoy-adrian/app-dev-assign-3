@@ -21,6 +21,11 @@ async function readWorkoutData(path) {
 async function processWorkoutData(path) {
     try {
         const workoutData = await readWorkoutData(path);
+
+        if (!workoutData) {
+            return null;  // stop immediately if file read failed
+        }
+
         let totalWorkouts = workoutData.length;
         let totalMinutes = 0;
 
