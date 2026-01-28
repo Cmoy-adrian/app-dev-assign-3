@@ -26,7 +26,11 @@ async function processWorkoutData(path) {
 
         for (let i = 0; i < workoutData.length; i++) {
             const workout = workoutData[i];
-            totalMinutes += parseFloat(workout.duration);
+            const minutes = parseFloat(workout.duration);
+
+            if (!isNaN(minutes) && minutes > 0) {
+                totalMinutes += minutes;
+            }
         };
 
         if (process.env.NODE_ENV !== 'test') {
