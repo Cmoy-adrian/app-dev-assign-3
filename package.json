@@ -4,7 +4,7 @@
   "description": "Basic file reading with async operations and error handling",
   "main": "dataProcessor.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest --verbose"
   },
   "dependencies": {
     "csv-parser": "^3.2.0",
