@@ -29,8 +29,10 @@ async function processWorkoutData(path) {
             totalMinutes += parseFloat(workout.duration);
         };
 
-        console.log('Number of workouts:', totalWorkouts);
-        console.log('Total time spent working out:', totalMinutes);
+        if (process.env.NODE_ENV !== 'test') {
+            console.log('Number of workouts:', totalWorkouts);
+            console.log('Total time spent working out:', totalMinutes);
+        }
 
         return{totalWorkouts, totalMinutes};
 

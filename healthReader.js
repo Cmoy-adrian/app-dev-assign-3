@@ -5,7 +5,9 @@ async function readHealthData(path) {
     try {
         const data = await fs.readFile(path, 'utf8');
         const healthData = JSON.parse(data);
-        console.log("Success: Found health data.");
+        if (process.env.NODE_ENV !== 'test') {
+            console.log("Success: Found Health Data.");
+        }
 
         return healthData;
 
@@ -26,7 +28,9 @@ async function healthDataCounter(path) {
     try {
         const healthData = await readHealthData(path);
         const count = healthData.metrics.length;
-        console.log("Number of metric entries:", count);
+        if (process.env.NODE_ENV !== 'test') {
+            console.log("Number of metric entries:", count);
+        }
 
         return count;
 
