@@ -6,7 +6,6 @@ async function readHealthData(path) {
         const data = await fs.readFile(path, 'utf8');
         const healthData = JSON.parse(data);
         console.log("Success: Found health data.");
-        console.log(data); // for debugging
 
         return healthData;
 
@@ -19,7 +18,7 @@ async function readHealthData(path) {
             console.log('Unknown error:', error.message); 
         } 
         return null;
-    }
+    };
 }
 
 // Async function that counts the amount of entries in health data
@@ -41,10 +40,10 @@ async function healthDataCounter(path) {
             console.log('Unknown error:', error.message); 
         } 
         return null;
-    }
+    };
 }
 
 
 // Testing area
 
-healthDataCounter('./data/health-metrics.json')
+healthDataCounter('./data/health-metrics.json');
